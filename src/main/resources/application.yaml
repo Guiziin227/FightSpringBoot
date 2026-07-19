@@ -1,3 +1,17 @@
 spring:
   application:
     name: fight
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/fight
+    username: postgres
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration

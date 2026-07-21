@@ -12,4 +12,6 @@ public interface AlunoRepository {
     Optional<Aluno> findById(Long id);
 
     List<Aluno> findAll();
+
+    Optional<Aluno> findByEmail(String email);
 }

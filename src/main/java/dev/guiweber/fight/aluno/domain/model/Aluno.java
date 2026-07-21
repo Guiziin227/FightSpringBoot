@@ -31,8 +31,6 @@ public class Aluno {
     private String estado;
     private String cep;
 
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
 
     private Aluno(
             Long id,
@@ -48,9 +46,7 @@ public class Aluno {
             String bairro,
             String cidade,
             String estado,
-            String cep,
-            LocalDateTime createdAt,
-            LocalDateTime updatedAt
+            String cep
     ) {
         this.id = id;
 
@@ -68,16 +64,6 @@ public class Aluno {
         this.cidade = cidade;
         this.estado = normalizarEstado(estado);
         this.cep = cep;
-
-        this.createdAt = Objects.requireNonNull(
-                createdAt,
-                "Data de criação não pode ser nula"
-        );
-
-        this.updatedAt = Objects.requireNonNull(
-                updatedAt,
-                "Data de atualização não pode ser nula"
-        );
     }
 
     public static Aluno create(
@@ -111,9 +97,7 @@ public class Aluno {
                 bairro,
                 cidade,
                 estado,
-                cep,
-                agora,
-                agora
+                cep
         );
     }
 
@@ -131,9 +115,7 @@ public class Aluno {
             String bairro,
             String cidade,
             String estado,
-            String cep,
-            LocalDateTime createdAt,
-            LocalDateTime updatedAt
+            String cep
     ) {
         Objects.requireNonNull(id, "ID não pode ser nulo ao restaurar um aluno");
 
@@ -151,9 +133,7 @@ public class Aluno {
                 bairro,
                 cidade,
                 estado,
-                cep,
-                createdAt,
-                updatedAt
+                cep
         );
     }
 
@@ -171,7 +151,6 @@ public class Aluno {
         this.telefone = telefone;
         this.email = validarEmail(email);
         this.observacao = observacao;
-        atualizarDataDeModificacao();
     }
 
     public void atualizarEndereco(
@@ -190,7 +169,6 @@ public class Aluno {
         this.cidade = cidade;
         this.estado = normalizarEstado(estado);
         this.cep = cep;
-        atualizarDataDeModificacao();
     }
 
     private static String validarNome(String nome) {
@@ -271,9 +249,5 @@ public class Aluno {
         }
 
         return estadoNormalizado;
-    }
-
-    private void atualizarDataDeModificacao() {
-        this.updatedAt = LocalDateTime.now();
     }
 }
